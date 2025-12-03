@@ -1,152 +1,21 @@
-
-/**
-
- * DESCRIÇÃO: Módulo de validação de formulário com máscaras e destaque (borda + asterisco) de erro.
- */
-
-const form = document.getElementById('cadastroForm');
-
-const camposObrigatorios = [
-    '#nome',
-    '#email',
-    '#cpf',
-    '#telefone',
-    '#nascimento',
-    '#endereco',
-    '#cep',
-    '#cidade',
-    '#estado'
-];
-
-
-
-function aplicarMascaras() {
-   
-    const cpf = document.getElementById('cpf');
-    const telefone = document.getElementById('telefone');
-    const cep = document.getElementById('cep');
-
-    if (cpf) {
-        cpf.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/(\d{3})(\d)/, '$1.$2')
-                .replace(/(\d{3})(\d)/, '$1.$2')
-                .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-        });
-    }
-
-    if (telefone) {
-        telefone.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/^(\d{2})(\d)/g, '($1) $2')
-                .replace(/(\d{5})(\d{4})$/, '$1-$2');
-        });
-    }
-
-    if (cep) {
-        cep.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/^(\d{5})(\d{3})$/, '$1-$2');
-        });
-    }
-}
-
-
-function validarFormulario() {
-    let pendentes = [];
-    
-    
-
-    document.querySelectorAll('.campo-invalido').forEach(c => c.classList.remove('campo-invalido'));
-    document.querySelectorAll('.erro-asterisco').forEach(span => span.remove()); // Remove os asteriscos anteriores
-
-    camposObrigatorios.forEach(seletor => {
-        const campo = document.querySelector(seletor);
-        
-        if (campo) {
-            const isVazio = campo.value.trim() === '';
-            
-            if (isVazio) {
-              
-                
-               
-                campo.classList.add('campo-invalido');
-                pendentes.push(seletor); 
-                
-               
-                const label = document.querySelector(`label[for="${campo.id}"]`);
-                if (label) {
-                    const asterisco = document.createElement('span');
-                    asterisco.classList.add('erro-asterisco');
-                    asterisco.textContent = ' *';
-                    label.appendChild(asterisco);
-                }
-
-            } else {
-                
-                campo.classList.remove('campo-invalido');
-            }
-        }
-    });
-
-    return pendentes;
-}
-
-
-function lidarComEnvio(event) {
-    event.preventDefault(); 
-
-    const dadosPendentes = validarFormulario();
-    
-    if (dadosPendentes.length > 0) {
-      
-        alert(`🚨 ATENÇÃO: É necessário preencher os campos com o asterisco (*) para prosseguir.`);
-        
-      
-        const primeiroCampoInvalido = document.querySelector(dadosPendentes[0]);
-        if(primeiroCampoInvalido) {
-             primeiroCampoInvalido.focus();
-        }
-
-    } else {
-        
-        alert('✅ Cadastro efetuado com sucesso! Agradecemos sua inscrição.');
-        
-      
-        form.reset();
-        document.querySelectorAll('.campo-invalido').forEach(c => c.classList.remove('campo-invalido'));
-        document.querySelectorAll('.erro-asterisco').forEach(span => span.remove());
-    }
-}
-
-
-function inicializarCadastro() {
-    if (form) {
-        form.addEventListener('submit', lidarComEnvio);
-        aplicarMascaras();
-
-        camposObrigatorios.forEach(seletor => {
-            const campo = document.querySelector(seletor);
-            if (campo) {
-                campo.addEventListener('input', () => {
-                    if (campo.value.trim() !== '') {
-                        campo.classList.remove('campo-invalido');
-                        
-                        const label = document.querySelector(`label[for="${campo.id}"]`);
-                        const asterisco = label ? label.querySelector('.erro-asterisco') : null;
-                        if (asterisco) {
-                             asterisco.remove();
-                        }
-                    }
-                });
-            }
-        });
-    } else {
-        console.error("ERRO CRÍTICO: Formulário com ID 'cadastroForm' não encontrado. Verifique o HTML.");
-    }
-}
-
-document.addEventListener('DOMContentLoaded', inicializarCadastro);
+INSERT INTO clientes (nome, email, telefone, data_cadastro) VALUES
+('Ana Souza', 'ana.souza@example.com', '11987654321', '2024-01-10'),
+('Bruno Lima', 'bruno.lima@example.com', '11999887766', '2024-02-05'),
+('Camila Fernandes', 'camila.f@example.com', '11988442211', '2024-03-12'),
+('Daniel Torres', 'daniel.t@example.com', '11977776666', '2024-04-20'),
+('Eduardo Silva', 'edu.silva@example.com', '11966778899', '2024-05-01'),
+('Fernanda Alves', 'fernanda.a@example.com', '11955667788', '2024-06-18'),
+('Gabriel Prado', 'gabriel.p@example.com', '11944556677', '2024-07-22'),
+('Helena Castro', 'helena.c@example.com', '11933445566', '2024-08-03'),
+('Igor Santos', 'igor.s@example.com', '11922334455', '2024-09-15'),
+('Julia Mendes', 'julia.m@example.com', '11911223344', '2024-10-27'),
+('Karina Ramos', 'karina.r@example.com', '11999999999', '2024-11-01'),
+('Lucas Almeida', 'lucas.a@example.com', '11988888888', '2024-11-10'),
+('Marcos Freitas', 'marcos.f@example.com', '11977777777', '2024-11-20'),
+('Nathalia Cunha', 'nathalia.c@example.com', '11966666666', '2024-11-30'),
+('Otávio Martins', 'otavio.m@example.com', '11955555555', '2024-12-05'),
+('Patricia Rocha', 'patricia.r@example.com', '11944444444', '2024-12-15'),
+('Rafael Dias', 'rafael.d@example.com', '11933333333', '2024-12-20'),
+('Sabrina Lopes', 'sabrina.l@example.com', '11922222222', '2024-12-25'),
+('Thiago Moreira', 'thiago.m@example.com', '11911111111', '2024-12-28'),
+('Vanessa Pires', 'vanessa.p@example.com', '11910101010', '2024-12-30');

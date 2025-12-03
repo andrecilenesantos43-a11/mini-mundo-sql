@@ -1,152 +1,34 @@
+INSERT INTO pedidos (id_cliente, data_pedido, status) VALUES
+(1, '2025-12-01', 'Em andamento'),
+(2, '2025-12-01', 'Concluído'),
+(3, '2025-12-02', 'Em andamento'),
+(4, '2025-12-02', 'Cancelado'),
+(5, '2025-12-03', 'Concluído'),
+(6, '2025-12-03', 'Em andamento'),
+(7, '2025-12-04', 'Em andamento'),
+(8, '2025-12-04', 'Concluído'),
+(9, '2025-12-05', 'Concluído'),
+(10, '2025-12-05', 'Em andamento');
 
-/**
-
- * DESCRIÇÃO: Módulo de validação de formulário com máscaras e destaque (borda + asterisco) de erro.
- */
-
-const form = document.getElementById('cadastroForm');
-
-const camposObrigatorios = [
-    '#nome',
-    '#email',
-    '#cpf',
-    '#telefone',
-    '#nascimento',
-    '#endereco',
-    '#cep',
-    '#cidade',
-    '#estado'
-];
-
-
-
-function aplicarMascaras() {
-   
-    const cpf = document.getElementById('cpf');
-    const telefone = document.getElementById('telefone');
-    const cep = document.getElementById('cep');
-
-    if (cpf) {
-        cpf.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/(\d{3})(\d)/, '$1.$2')
-                .replace(/(\d{3})(\d)/, '$1.$2')
-                .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-        });
-    }
-
-    if (telefone) {
-        telefone.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/^(\d{2})(\d)/g, '($1) $2')
-                .replace(/(\d{5})(\d{4})$/, '$1-$2');
-        });
-    }
-
-    if (cep) {
-        cep.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/^(\d{5})(\d{3})$/, '$1-$2');
-        });
-    }
-}
-
-
-function validarFormulario() {
-    let pendentes = [];
-    
-    
-
-    document.querySelectorAll('.campo-invalido').forEach(c => c.classList.remove('campo-invalido'));
-    document.querySelectorAll('.erro-asterisco').forEach(span => span.remove()); // Remove os asteriscos anteriores
-
-    camposObrigatorios.forEach(seletor => {
-        const campo = document.querySelector(seletor);
-        
-        if (campo) {
-            const isVazio = campo.value.trim() === '';
-            
-            if (isVazio) {
-              
-                
-               
-                campo.classList.add('campo-invalido');
-                pendentes.push(seletor); 
-                
-               
-                const label = document.querySelector(`label[for="${campo.id}"]`);
-                if (label) {
-                    const asterisco = document.createElement('span');
-                    asterisco.classList.add('erro-asterisco');
-                    asterisco.textContent = ' *';
-                    label.appendChild(asterisco);
-                }
-
-            } else {
-                
-                campo.classList.remove('campo-invalido');
-            }
-        }
-    });
-
-    return pendentes;
-}
-
-
-function lidarComEnvio(event) {
-    event.preventDefault(); 
-
-    const dadosPendentes = validarFormulario();
-    
-    if (dadosPendentes.length > 0) {
-      
-        alert(`🚨 ATENÇÃO: É necessário preencher os campos com o asterisco (*) para prosseguir.`);
-        
-      
-        const primeiroCampoInvalido = document.querySelector(dadosPendentes[0]);
-        if(primeiroCampoInvalido) {
-             primeiroCampoInvalido.focus();
-        }
-
-    } else {
-        
-        alert('✅ Cadastro efetuado com sucesso! Agradecemos sua inscrição.');
-        
-      
-        form.reset();
-        document.querySelectorAll('.campo-invalido').forEach(c => c.classList.remove('campo-invalido'));
-        document.querySelectorAll('.erro-asterisco').forEach(span => span.remove());
-    }
-}
-
-
-function inicializarCadastro() {
-    if (form) {
-        form.addEventListener('submit', lidarComEnvio);
-        aplicarMascaras();
-
-        camposObrigatorios.forEach(seletor => {
-            const campo = document.querySelector(seletor);
-            if (campo) {
-                campo.addEventListener('input', () => {
-                    if (campo.value.trim() !== '') {
-                        campo.classList.remove('campo-invalido');
-                        
-                        const label = document.querySelector(`label[for="${campo.id}"]`);
-                        const asterisco = label ? label.querySelector('.erro-asterisco') : null;
-                        if (asterisco) {
-                             asterisco.remove();
-                        }
-                    }
-                });
-            }
-        });
-    } else {
-        console.error("ERRO CRÍTICO: Formulário com ID 'cadastroForm' não encontrado. Verifique o HTML.");
-    }
-}
-
-document.addEventListener('DOMContentLoaded', inicializarCadastro);
+-- Itens de pedido
+INSERT INTO itens_pedido (id_pedido, id_produto, quantidade, valor_unitario) VALUES
+(1, 1, 2, 12.50),
+(1, 5, 1, 8.30),
+(2, 3, 1, 6.50),
+(2, 10, 2, 7.50),
+(3, 7, 3, 22.00),
+(3, 12, 1, 12.00),
+(4, 2, 1, 10.00),
+(4, 4, 2, 4.20),
+(5, 6, 1, 25.00),
+(5, 9, 2, 5.00),
+(6, 8, 1, 3.80),
+(6, 11, 1, 18.00),
+(7, 13, 2, 9.00),
+(7, 14, 1, 3.50),
+(8, 15, 1, 5.50),
+(8, 16, 2, 6.00),
+(9, 17, 1, 22.00),
+(9, 18, 1, 8.00),
+(10, 19, 2, 3.50),
+(10, 20, 1, 7.50);

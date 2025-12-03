@@ -1,152 +1,44 @@
-
-/**
-
- * DESCRIÇÃO: Módulo de validação de formulário com máscaras e destaque (borda + asterisco) de erro.
- */
-
-const form = document.getElementById('cadastroForm');
-
-const camposObrigatorios = [
-    '#nome',
-    '#email',
-    '#cpf',
-    '#telefone',
-    '#nascimento',
-    '#endereco',
-    '#cep',
-    '#cidade',
-    '#estado'
-];
-
-
-
-function aplicarMascaras() {
-   
-    const cpf = document.getElementById('cpf');
-    const telefone = document.getElementById('telefone');
-    const cep = document.getElementById('cep');
-
-    if (cpf) {
-        cpf.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/(\d{3})(\d)/, '$1.$2')
-                .replace(/(\d{3})(\d)/, '$1.$2')
-                .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-        });
-    }
-
-    if (telefone) {
-        telefone.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/^(\d{2})(\d)/g, '($1) $2')
-                .replace(/(\d{5})(\d{4})$/, '$1-$2');
-        });
-    }
-
-    if (cep) {
-        cep.addEventListener('input', e => {
-            e.target.value = e.target.value
-                .replace(/\D/g, '')
-                .replace(/^(\d{5})(\d{3})$/, '$1-$2');
-        });
-    }
-}
-
-
-function validarFormulario() {
-    let pendentes = [];
-    
-    
-
-    document.querySelectorAll('.campo-invalido').forEach(c => c.classList.remove('campo-invalido'));
-    document.querySelectorAll('.erro-asterisco').forEach(span => span.remove()); // Remove os asteriscos anteriores
-
-    camposObrigatorios.forEach(seletor => {
-        const campo = document.querySelector(seletor);
-        
-        if (campo) {
-            const isVazio = campo.value.trim() === '';
-            
-            if (isVazio) {
-              
-                
-               
-                campo.classList.add('campo-invalido');
-                pendentes.push(seletor); 
-                
-               
-                const label = document.querySelector(`label[for="${campo.id}"]`);
-                if (label) {
-                    const asterisco = document.createElement('span');
-                    asterisco.classList.add('erro-asterisco');
-                    asterisco.textContent = ' *';
-                    label.appendChild(asterisco);
-                }
-
-            } else {
-                
-                campo.classList.remove('campo-invalido');
-            }
-        }
-    });
-
-    return pendentes;
-}
-
-
-function lidarComEnvio(event) {
-    event.preventDefault(); 
-
-    const dadosPendentes = validarFormulario();
-    
-    if (dadosPendentes.length > 0) {
-      
-        alert(`🚨 ATENÇÃO: É necessário preencher os campos com o asterisco (*) para prosseguir.`);
-        
-      
-        const primeiroCampoInvalido = document.querySelector(dadosPendentes[0]);
-        if(primeiroCampoInvalido) {
-             primeiroCampoInvalido.focus();
-        }
-
-    } else {
-        
-        alert('✅ Cadastro efetuado com sucesso! Agradecemos sua inscrição.');
-        
-      
-        form.reset();
-        document.querySelectorAll('.campo-invalido').forEach(c => c.classList.remove('campo-invalido'));
-        document.querySelectorAll('.erro-asterisco').forEach(span => span.remove());
-    }
-}
-
-
-function inicializarCadastro() {
-    if (form) {
-        form.addEventListener('submit', lidarComEnvio);
-        aplicarMascaras();
-
-        camposObrigatorios.forEach(seletor => {
-            const campo = document.querySelector(seletor);
-            if (campo) {
-                campo.addEventListener('input', () => {
-                    if (campo.value.trim() !== '') {
-                        campo.classList.remove('campo-invalido');
-                        
-                        const label = document.querySelector(`label[for="${campo.id}"]`);
-                        const asterisco = label ? label.querySelector('.erro-asterisco') : null;
-                        if (asterisco) {
-                             asterisco.remove();
-                        }
-                    }
-                });
-            }
-        });
-    } else {
-        console.error("ERRO CRÍTICO: Formulário com ID 'cadastroForm' não encontrado. Verifique o HTML.");
-    }
-}
-
-document.addEventListener('DOMContentLoaded', inicializarCadastro);
+INSERT INTO produtos (nome, categoria, preco, estoque) VALUES
+('Arroz Integral 1kg', 'Alimentos', 12.50, 100),
+('Feijão Preto 1kg', 'Alimentos', 10.00, 80),
+('Macarrão Espaguete 500g', 'Alimentos', 6.50, 120),
+('Molho de Tomate 340g', 'Alimentos', 4.20, 90),
+('Óleo de Soja 900ml', 'Alimentos', 8.30, 70),
+('Azeite Extra Virgem 500ml', 'Alimentos', 25.00, 50),
+('Sal Refinado 1kg', 'Alimentos', 2.50, 200),
+('Açúcar Cristal 1kg', 'Alimentos', 3.80, 150),
+('Leite Integral 1L', 'Bebidas', 5.00, 180),
+('Suco de Laranja 1L', 'Bebidas', 7.50, 90),
+('Café Torrado 500g', 'Bebidas', 18.00, 60),
+('Chá Verde 20 sachês', 'Bebidas', 12.00, 80),
+('Refrigerante Cola 2L', 'Bebidas', 9.00, 110),
+('Água Mineral 1,5L', 'Bebidas', 3.50, 200),
+('Biscoito Recheado 200g', 'Alimentos', 5.50, 100),
+('Pão de Forma 500g', 'Alimentos', 6.00, 80),
+('Queijo Mussarela 500g', 'Laticínios', 22.00, 60),
+('Manteiga 200g', 'Laticínios', 8.00, 90),
+('Iogurte Natural 170g', 'Laticínios', 3.50, 120),
+('Presunto Fatiado 200g', 'Laticínios', 7.50, 100),
+('Frango Congelado 1kg', 'Carnes', 15.00, 50),
+('Carne Bovina Moída 1kg', 'Carnes', 28.00, 40),
+('Linguiça de Frango 1kg', 'Carnes', 18.00, 60),
+('Peito de Peru 200g', 'Carnes', 12.00, 80),
+('Salsicha Hot Dog 500g', 'Carnes', 9.50, 70),
+('Ovos Brancos 12 unidades', 'Alimentos', 10.00, 150),
+('Farinha de Trigo 1kg', 'Alimentos', 4.50, 100),
+('Cereal Matinal 300g', 'Alimentos', 12.00, 90),
+('Chocolate em Pó 200g', 'Alimentos', 8.50, 80),
+('Achocolatado 400g', 'Alimentos', 10.00, 70),
+('Sorvete Cremoso 2L', 'Alimentos', 25.00, 50),
+('Bebida Energética 250ml', 'Bebidas', 7.00, 120),
+('Suco Natural 500ml', 'Bebidas', 6.50, 100),
+('Pizza Congelada 500g', 'Alimentos', 20.00, 60),
+('Hambúrguer Bovino 4 unidades', 'Carnes', 14.00, 80),
+('Molho Barbecue 300g', 'Alimentos', 7.50, 90),
+('Maionese 500g', 'Alimentos', 8.00, 70),
+('Ketchup 500g', 'Alimentos', 6.50, 100),
+('Mostarda 200g', 'Alimentos', 5.00, 110),
+('Cereal Integral 400g', 'Alimentos', 13.00, 60),
+('Biscoito Integral 300g', 'Alimentos', 7.50, 80),
+('Água de Coco 1L', 'Bebidas', 9.00, 100),
+('Chá de Camomila 20 sachês', 'Bebidas', 10.00, 90);
